@@ -30,3 +30,10 @@ h1,h2,h3{font-family:var(--fd);margin:0;line-height:1.05;text-wrap:balance}p{mar
 .mu-msg{white-space:pre-wrap;background:var(--panel);border:1px solid var(--line);padding:12px;font-size:13px;max-height:180px;overflow:auto}
 @media(max-width:720px){.mu-modal.on{grid-template-columns:1fr}.mu-modal .big{aspect-ratio:1;height:auto}.mu-modal .info{padding:24px 20px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+.wa{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:55;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 6px 20px #0000004d;transition:transform .2s,bottom .25s}.wa:hover{transform:scale(1.05)}.wa svg{width:30px;height:30px}.wa span{position:absolute;right:calc(100% + 12px);white-space:nowrap;background:#fff;color:#1f2c34;font:600 13px var(--ft);padding:7px 13px;border-radius:99px;box-shadow:0 4px 14px #00000026;opacity:0;pointer-events:none;transition:opacity .2s}.wa:hover span,.wa:focus-visible span{opacity:1}
+@media(min-width:768px){.wa{width:60px;height:60px}.wa svg{width:32px;height:32px}}
+@media(max-width:767px){.wa span{display:none}}
+/* sube cuando hay una barra fija abajo */
+@media(max-width:900px){body:has(.bar.on) .wa,body:has(.dock.on) .wa{bottom:calc(94px + env(safe-area-inset-bottom))}}
+.mu-kit{display:block;margin:8px 0 4px;padding:12px 14px;border:1px dashed #b08d3e;text-decoration:none;font-size:14px;line-height:1.4}.mu-kit b{display:block;font-size:16px}
