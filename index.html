@@ -1,0 +1,23 @@
+<!doctype html><html lang="es-UY"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Matesuru · 5 bocetos</title>
+<style>
+*{box-sizing:border-box;margin:0}body{background:#161616;color:#eee;font:14px/1.4 system-ui,sans-serif;height:100dvh;display:flex;flex-direction:column}
+header{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid #333}header img{height:40px}#p{border:1px solid #555}[hidden]{display:none}
+.g{display:flex;gap:4px;background:#262626;padding:4px;border-radius:10px;overflow-x:auto;max-width:100%}button,a.o{border:0;background:none;color:inherit;font:inherit;padding:8px 13px;border-radius:7px;cursor:pointer;white-space:nowrap;text-decoration:none}button[aria-pressed=true]{background:#eee;color:#111;font-weight:600}
+#d{margin-left:auto}p{padding:8px 16px;color:#aaa;border-bottom:1px solid #333}
+main{flex:1;min-height:0;overflow:hidden;display:flex;justify-content:center;padding:14px;position:relative}.fr{flex:none;position:relative;overflow:hidden}iframe{border:0;background:#fff;border-radius:8px;transform-origin:0 0;display:block;position:absolute;left:0;top:0}
+@media(max-width:700px){#d{display:none}main{padding:0}iframe{border-radius:0}}
+</style></head><body>
+<header><img src="https://matesuru.com/wp-content/uploads/2023/02/Logo-MatesUru-blanco.png" alt="Matesuru"><div class="g" id="v" aria-label="Versión"></div><div class="g" id="d" aria-label="Pantalla"><button data-w="1440">Computadora</button><button data-w="820">Tablet</button><button data-w="390">Celular</button></div><button class="o" id="p">Ver página de producto</button><a class="o" id="o" target="_blank">Abrir sola ↗</a></header>
+<p id="t"></p><main><div class="fr"><iframe id="f" title="Boceto"></iframe></div></main>
+<script>
+const V=[['Platería','Oscura, tipo joyería. Con armado de kit con descuento, filtros y página de producto.'],['Pulpería','Afiche con carácter. Compra rápida por rubro y por presupuesto, con el sol del logo como firma.'],['Armá tu mate','La portada es un armador: mate, bombilla, posa y letras, con total en vivo.'],['Sobremesa','Revista. Escenas de uso con sus productos, relato de marca y guía de curado.'],['Mostrador','Catálogo primero: buscador, filtros por precio, vista en lista y compra en un toque.']];
+const $=s=>document.querySelector(s),f=$('#f');let n=+location.hash.slice(1)||1,w=1440,pdp=false;
+$('#p').onclick=()=>{pdp=!pdp;go()};
+$('#v').innerHTML=V.map((v,i)=>`<button data-n="${i+1}">${i+1}. ${v[0]}</button>`).join('');
+function fit(){const m=$('main'),small=innerWidth<=700,pad=small?0:28,W=m.clientWidth-pad,H=m.clientHeight-pad,vw=small?W:w,s=Math.min(1,W/vw),h=w===1440||small?H/s:Math.min(H/s,w===820?1180:844);
+f.style.width=vw+'px';f.style.height=h+'px';f.style.transform=`scale(${s})`;f.parentNode.style.cssText=`width:${vw*s}px;height:${h*s}px`}
+function go(){n=Math.min(5,Math.max(1,n));$('#p').hidden=n!==1;$('#p').textContent=pdp?'Volver a la portada':'Ver página de producto';f.src=`v${n}${pdp&&n===1?"-producto":""}.html?v=12`;$('#o').href=f.src;$('#t').textContent=V[n-1][1]+' Fotos y precios de matesuru.com; el pedido es simulado. Boceto de propuesta, no es la tienda oficial.';history.replaceState(0,0,'#'+n);paint()}
+function paint(){document.querySelectorAll('[data-n]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n));document.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.w===w));fit()}
+$('#v').onclick=e=>{const b=e.target.closest('[data-n]');if(b){n=+b.dataset.n;go()}};$('#d').onclick=e=>{const b=e.target.closest('[data-w]');if(b){w=+b.dataset.w;paint()}};
+addEventListener('resize',fit);addEventListener('hashchange',()=>{n=+location.hash.slice(1)||1;go()});go();
+</script></body></html>
