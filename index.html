@@ -16,7 +16,7 @@ $('#p').onclick=()=>{pdp=!pdp;go()};
 $('#v').innerHTML=V.map((v,i)=>`<button data-n="${i+1}">${i+1}. ${v[0]}</button>`).join('');
 function fit(){const m=$('main'),small=innerWidth<=700,pad=small?0:28,W=m.clientWidth-pad,H=m.clientHeight-pad,vw=small?W:w,s=Math.min(1,W/vw),h=w===1440||small?H/s:Math.min(H/s,w===820?1180:844);
 f.style.width=vw+'px';f.style.height=h+'px';f.style.transform=`scale(${s})`;f.parentNode.style.cssText=`width:${vw*s}px;height:${h*s}px`}
-function go(){n=Math.min(5,Math.max(1,n));$('#p').hidden=n!==1;$('#p').textContent=pdp?'Volver a la portada':'Ver página de producto';f.src=`v${n}${pdp&&n===1?"-producto":""}.html?v=12`;$('#o').href=f.src;$('#t').textContent=V[n-1][1]+' Fotos y precios de matesuru.com; el pedido es simulado. Boceto de propuesta, no es la tienda oficial.';history.replaceState(0,0,'#'+n);paint()}
+function go(){n=Math.min(5,Math.max(1,n));$('#p').hidden=n!==1;$('#p').textContent=pdp?'Volver a la portada':'Ver página de producto';f.src=`v${n}${pdp&&n===1?"-producto":""}.html?v=13`;$('#o').href=f.src;$('#t').textContent=V[n-1][1]+' Fotos y precios de matesuru.com; el pedido es simulado. Boceto de propuesta, no es la tienda oficial.';history.replaceState(0,0,'#'+n);paint()}
 function paint(){document.querySelectorAll('[data-n]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n));document.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.w===w));fit()}
 $('#v').onclick=e=>{const b=e.target.closest('[data-n]');if(b){n=+b.dataset.n;go()}};$('#d').onclick=e=>{const b=e.target.closest('[data-w]');if(b){w=+b.dataset.w;paint()}};
 addEventListener('resize',fit);addEventListener('hashchange',()=>{n=+location.hash.slice(1)||1;go()});go();

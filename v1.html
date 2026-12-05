@@ -79,14 +79,14 @@ body{font-weight:300}.hd img{height:48px}
 <div><h4>El local</h4><p>Cerro Largo 1165, Montevideo<br>Lunes a viernes de 10 a 18<br>Sábados de 10 a 14<br>WhatsApp 091 705 760</p></div>
 <div><h4>Envíos</h4><p>Montevideo: se coordina en el día con el pago acreditado; con mucha demanda, hasta 48 hs. Interior: despachamos por la agencia que elijas, el envío lo paga el cliente.</p></div>
 <div><h4>Pagos y cambios</h4><p>Mercado Pago, transferencia y débito o crédito hasta 6 cuotas fijas en el local. Un mes para cambios y garantía de 1 mes por fallas de fabricación.</p></div></div></footer>
-<script src="js/data.js?v=11"></script><script src="js/core.js?v=12"></script><script>const {$,by,card,fmt}=MUC;$('#gal').innerHTML=[8367,8316,8313,8487,8311].map(by).map(card).join('');
+<script src="js/data.js?v=11"></script><script src="js/core.js?v=13"></script><script>const {$,by,card,fmt}=MUC;$('#gal').innerHTML=[8367,8316,8313,8487,8311].map(by).map(card).join('');
 const O=[[7719,'Letras en bronce'],[7723,'Letras en alpaca'],[7698,'Grabado a láser'],[7745,'Escudo uruguayo en alpaca']];
 $('#opts').innerHTML=O.map(([id,n],i)=>`<label><input type="radio" name="g" value="${id}" ${i?'':'checked'}><span>${n}</span><b>${fmt(by(id).p)}</b></label>`).join('');
 const col={7719:'#8a5a1c',7723:'#34373b',7698:'#222',7745:'#34373b'};
 $('#ini').oninput=e=>$('#gtxt textPath').textContent=e.target.value.toUpperCase();
 $('#opts').onchange=e=>$('#gtxt').setAttribute('fill',col[e.target.value]);
 $('#gadd').onclick=()=>MUC.add($('[name=g]:checked').value);
-window.MU_PDP='v1-producto.html?id=';/* ---------- filtros compartidos (catálogo y buscador del kit) ---------- */
+window.MU_PDP='v1-producto.html?id=';window.MU_CART=true;/* ---------- filtros compartidos (catálogo y buscador del kit) ---------- */
 const FG=[['tipo','Tipo de mate',[['Imperial',/imperial/],['Torpedo',/torpedo/],['Camionero',/camionero/]]],
  ['mat','Material',[['Alpaca',/alpaca/],['Cuero',/cuero/],['Algarrobo',/algarrobo/],['Calabaza',/calabaza/],['Cerámica',/ceramica/],['Acero',/acero|inox/],['Bronce',/bronce/],['Madera',/madera/],['Guampa y ciervo',/guampa|ciervo/]]],
  ['marca','Marca',[['Stanley',/stan/],['Termolar',/termolar/],['Berlina',/berlina/]]]];

@@ -89,11 +89,11 @@ body{font-weight:300}.hd img{height:48px}
 <div><h4>El local</h4><p>Cerro Largo 1165, Montevideo<br>Lunes a viernes de 10 a 18<br>Sábados de 10 a 14<br>WhatsApp 091 705 760</p></div>
 <div><h4>Envíos</h4><p>Montevideo: se coordina en el día con el pago acreditado; con mucha demanda, hasta 48 hs. Interior: despachamos por la agencia que elijas, el envío lo paga el cliente.</p></div>
 <div><h4>Pagos y cambios</h4><p>Mercado Pago, transferencia y débito o crédito hasta 6 cuotas fijas en el local. Un mes para cambios y garantía de 1 mes por fallas de fabricación.</p></div></div></footer>
-<script src="js/data.js?v=11"></script><script src="js/core.js?v=12"></script><script>/* Personalización: precios y condiciones tomados de las fichas de Matesuru */
+<script src="js/data.js?v=11"></script><script src="js/core.js?v=13"></script><script>/* Personalización: precios y condiciones tomados de las fichas de Matesuru */
 const SERV={7719:'bronce',7723:'alpaca',7698:'laser',7745:'escudo',7713:'laserb',7725:'laserc',7704:'laserc'};
 const O={bronce:{n:'Letras en bronce',id:7719,t:1,col:'#8a5a1c'},alpaca:{n:'Letras en alpaca',id:7723,t:1,col:'#34373b'},laser:{n:'Grabado a láser',id:7698,t:1,col:'#222'},escudo:{n:'Escudo uruguayo en alpaca',id:7745},laserb:{n:'Grabado a láser en la bombilla',id:7713,t:1,flat:1},laserc:{n:'Grabado a láser en el cuchillo',id:7725,t:1,flat:1},lasero:{n:'Grabado a láser',id:7698,t:1,flat:1}};
 function persPrice(k,t){const o=O[k];if(!o)return 0;if(k==='bronce'||k==='alpaca'){const n=(t||'').replace(/\s/g,'').length;return n*(n>5?100:160)}return by(o.id).p}
-const {$,$$,by,fmt,esc,list,card,catName}=MUC;window.MU_PDP='v1-producto.html?id=';
+const {$,$$,by,fmt,esc,list,card,catName}=MUC;window.MU_PDP='v1-producto.html?id=';window.MU_CART=true;
 const p=by(new URLSearchParams(location.search).get('id'))||by(8367);document.title=p.n+' · Matesuru';
 const has=c=>p.c.includes(c);
 const serv=SERV[p.id];

@@ -22,7 +22,7 @@
 <div><h4>El local</h4><p>Cerro Largo 1165, Montevideo<br>Lunes a viernes de 10 a 18<br>Sábados de 10 a 14<br>WhatsApp 091 705 760</p></div>
 <div><h4>Envíos</h4><p>Montevideo: se coordina en el día con el pago acreditado; con mucha demanda, hasta 48 hs. Interior: despachamos por la agencia que elijas, el envío lo paga el cliente.</p></div>
 <div><h4>Pagos y cambios</h4><p>Mercado Pago, transferencia y débito o crédito hasta 6 cuotas fijas en el local. Un mes para cambios y garantía de 1 mes por fallas de fabricación.</p></div></div></footer>
-<script src="js/data.js?v=11"></script><script src="js/core.js?v=12"></script><script>const {$,$$,by,fmt}=MUC;
+<script src="js/data.js?v=11"></script><script src="js/core.js?v=13"></script><script>const {$,$$,by,fmt}=MUC;
 const S=[['mate','1. El mate',[6671,6672,8367,8483,6339,6334,8349,6488,6481,8361,6276,6332],0],['bombilla','2. La bombilla',[6373,6371,6370,6367,6363,6365,8288,7186,8660],0],['posa','3. El posa mate',[6354,6347,6352,6346,6348,6353,8309],1],['extra','4. Tu marca',[7719,7723,7698,7745,7750],1]];
 const sel={mate:6671,bombilla:6373,posa:6354,extra:0};
 $('#steps').innerHTML=S.map(([k,t,ids,opt])=>`<section class="step"><header><h2>${t}</h2>${opt?`<button class="skip" data-k="${k}" data-v="0">Sin ${k==='posa'?'posa mate':'personalizar'}</button>`:''}</header><div class="pick">${ids.map(by).filter(p=>p&&p.s&&p.p).map(p=>`<button data-k="${k}" data-v="${p.id}"><img src="${p.img}" alt="" loading="lazy"><span>${p.n}</span><b>${fmt(p.p)}</b></button>`).join('')}</div></section>`).join('');
